@@ -80,18 +80,118 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // Formulários: por enquanto só valida e mostra mensagem.
-  // TODO: integrar com o envio real (PHP na KingHost, Formspree, RD Station etc.)
+  // ---------- WhatsApp com mensagem pronta ----------
+  var WA_NUMBER = '5551985557247';
+  var greeting = function () {
+    var h = new Date().getHours();
+    return h < 12 ? 'bom dia' : (h < 18 ? 'boa tarde' : 'boa noite');
+  };
+  var waUrl = function (msg) {
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Olá, ' + greeting() + '! ' + msg);
+  };
+  var pageMsg = document.body.getAttribute('data-wa') || '';
+  var refreshWa = function (a) {
+    var msg = a.getAttribute('data-wa') || pageMsg;
+    if (msg) a.href = waUrl(msg);
+  };
+  document.querySelectorAll('a[data-wa-link]').forEach(refreshWa);
+  // atualiza a saudação na hora do clique (caso a página fique aberta por horas)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-wa-link]');
+    if (a) refreshWa(a);
+  }, true);
+
+  // ---------- Formulário de contato → e-mail da Black Ross (FormSubmit) ----------
+  // Primeiro envio: o FormSubmit manda um e-mail de ativação para o endereço em data-email,
+  // que precisa ser confirmado uma única vez. Depois disso, todos os pedidos chegam direto.
   document.querySelectorAll('form[data-lead-form]').forEach(function (form) {
+    var status = form.querySelector('.form__status');
+    var button = form.querySelector('button[type="submit"]');
+    var email = form.getAttribute('data-email');
+
+    // Vindo de uma página de produto (contato.html?interesse=Seguros), já marca o interesse
+    var params = new URLSearchParams(location.search);
+    var pre = params.get('interesse');
+    if (pre && form.interesse) {
+      Array.prototype.forEach.call(form.interesse.options, function (o) {
+        if (o.text.toLowerCase() === pre.toLowerCase()) form.interesse.value = o.value;
+      });
+    }
+
+    var setStatus = function (html, isError) {
+      if (!status) return;
+      status.innerHTML = '';
+      status.classList.toggle('form__status--error', !!isError);
+      status.appendChild(html);
+    };
+    var waButton = function (label, msg) {
+      var a = document.createElement('a');
+      a.className = 'btn btn--ghost form__wa';
+      a.href = waUrl(msg);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = label;
+      return a;
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var status = form.querySelector('.form__status');
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      if (status) status.textContent = 'Obrigado! Um assessor entrará em contato em breve.';
-      form.reset();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (form._honey && form._honey.value) return; // robô
+
+      var d = {
+        nome: form.nome.value.trim(),
+        email: form.email.value.trim(),
+        telefone: form.telefone.value.trim(),
+        interesse: form.interesse ? form.interesse.value : '',
+        patrimonio: form.patrimonio ? form.patrimonio.value : '',
+        mensagem: form.mensagem ? form.mensagem.value.trim() : ''
+      };
+      var resumo = 'Sou ' + d.nome + ' e acabei de enviar meus dados pelo site. Tenho interesse em ' + d.interesse.toLowerCase() + '.';
+
+      button.disabled = true;
+      var label = button.textContent;
+      button.textContent = 'Enviando…';
+
+      fetch('https://formsubmit.co/ajax/' + email, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Novo contato pelo site: ' + d.nome + ' (' + d.interesse + ')',
+          _template: 'table',
+          _replyto: d.email,
+          Nome: d.nome,
+          'E-mail': d.email,
+          Telefone: d.telefone,
+          Interesse: d.interesse,
+          'Patrimônio aproximado': d.patrimonio,
+          Mensagem: d.mensagem || '(sem mensagem)',
+          'Autorizou contato (LGPD)': 'Sim',
+          'Enviado em': new Date().toLocaleString('pt-BR')
+        })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); return j; }); })
+        .then(function () {
+          var box = document.createElement('div');
+          var p = document.createElement('p');
+          p.textContent = 'Recebemos seus dados! Um assessor da Black Ross entrará em contato em breve.';
+          box.appendChild(p);
+          box.appendChild(waButton('Prefere agilizar? Fale agora no WhatsApp', resumo));
+          setStatus(box, false);
+          form.reset();
+        })
+        .catch(function () {
+          var box = document.createElement('div');
+          var p = document.createElement('p');
+          p.textContent = 'Não conseguimos enviar agora. Fale com a gente pelo WhatsApp:';
+          box.appendChild(p);
+          box.appendChild(waButton('Enviar pelo WhatsApp', resumo + (d.mensagem ? ' ' + d.mensagem : '')));
+          setStatus(box, true);
+        })
+        .then(function () {
+          button.disabled = false;
+          button.textContent = label;
+        });
     });
   });
 
