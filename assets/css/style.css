@@ -35,6 +35,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+[id] { scroll-margin-top: calc(var(--header-h) + 12px); } /* seções não ficam atrás do cabeçalho fixo */
 body {
   margin: 0;
   background: var(--ink);
