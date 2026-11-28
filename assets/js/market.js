@@ -7,7 +7,7 @@
   var panel = document.getElementById('market-panel');
   var chartBox = document.getElementById('market-chart');
   var chips = document.querySelectorAll('[data-symbol]');
-  var current = 'BMFBOVESPA:IBOV';
+  var current = 'FX_IDC:USDBRL'; // abre no dólar (foco em câmbio)
 
   // Gráfico de linha/área no estilo do Google (widget "Symbol Overview" do TradingView)
   function renderChart(symbol) {
