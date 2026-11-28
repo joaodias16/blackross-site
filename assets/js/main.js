@@ -5,8 +5,9 @@
   // Menu mobile
   var toggle = document.querySelector('.menu-toggle');
   var menu = document.getElementById('mobile-menu');
+  var setOpen = function () {};
   if (toggle && menu) {
-    var setOpen = function (open) {
+    setOpen = function (open) {
       document.body.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
@@ -26,6 +27,41 @@
     window.addEventListener('resize', function () {
       if (window.innerWidth >= 1080) setOpen(false);
     });
+  }
+
+  // Links para seções da mesma página (ex.: index.html#mercado estando na home):
+  // rola suavemente sem recarregar a página — evita o "não responde" no celular
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var normPath = function (p) { return p.replace(/index\.html$/, ''); };
+  var scrollToHash = function (hash, smooth) {
+    if (!hash || hash === '#') return false;
+    var target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (err) { return false; }
+    if (!target) return false;
+    target.scrollIntoView({ behavior: smooth && !reduceMotion ? 'smooth' : 'auto', block: 'start' });
+    return true;
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href*="#"]');
+    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var url = new URL(a.getAttribute('href'), location.href);
+    if (url.origin !== location.origin || normPath(url.pathname) !== normPath(location.pathname)) return;
+    if (!document.getElementById(decodeURIComponent(url.hash.slice(1)))) return;
+    e.preventDefault();
+    setOpen(false);
+    // espera o menu fechar e a rolagem da página ser liberada antes de rolar
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        scrollToHash(url.hash, true);
+        if (history.pushState) history.pushState(null, '', url.hash);
+      });
+    });
+  });
+  // Chegando de outra página com #seção: corrige a posição depois que fontes e layout carregam
+  if (location.hash) {
+    var fix = function () { scrollToHash(location.hash, false); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+    window.addEventListener('load', function () { fix(); setTimeout(fix, 600); });
   }
 
   // Animação ao rolar
