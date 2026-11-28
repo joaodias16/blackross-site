@@ -19,7 +19,7 @@ FEEDS = [
     # (nome exibido, url) — se um feed falhar, os outros continuam
     ("InfoMoney", "https://www.infomoney.com.br/mercados/feed/"),
     ("Money Times", "https://www.moneytimes.com.br/feed/"),
-    ("Google Notícias", "https://news.google.com/rss/search?q=mercado+financeiro+OR+ibovespa+OR+b3&hl=pt-BR&gl=BR&ceid=BR:pt-419"),
+    ("Google Notícias", "https://news.google.com/rss/search?q=d%C3%B3lar+OR+c%C3%A2mbio+OR+cr%C3%A9dito+OR+financiamento+imobili%C3%A1rio+OR+juros&hl=pt-BR&gl=BR&ceid=BR:pt-419"),
 ]
 MAX_ITEMS = 12
 UA = "Mozilla/5.0 (compatible; BlackRossNewsBot/1.0)"
