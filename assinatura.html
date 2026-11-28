@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assinatura de e-mail | Black Ross Investimentos</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261128-9">
+<style>
+  .sig-page { padding: 56px 0 96px; }
+  .sig-grid { display: grid; gap: 32px; margin-top: 40px; }
+  @media (min-width: 980px) { .sig-grid { grid-template-columns: 360px 1fr; align-items: start; } }
+  .sig-form { border: 1px solid var(--line-2); background: var(--ink-2); padding: 28px; display: grid; gap: 18px; }
+  .sig-form .field input { font-size: 15px; }
+  .sig-preview { display: grid; gap: 16px; }
+  .sig-mail { background: #FFFFFF; color: #1A1917; border: 1px solid var(--line-2); }
+  .sig-mail__bar { background: #F3F1EC; border-bottom: 1px solid #E2DCD0; padding: 10px 16px; font: 13px/1.4 Arial, sans-serif; color: #55524C; }
+  .sig-mail__body { padding: 28px 24px 32px; font: 14px/1.6 Arial, sans-serif; color: #333; overflow-x: auto; }
+  .sig-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .sig-actions .btn { flex: 1 1 220px; }
+  .sig-copied { font-size: 14px; color: var(--gold-light); min-height: 1.4em; margin: 0; }
+  .sig-steps { display: grid; gap: 16px; margin-top: 8px; }
+  @media (min-width: 900px) { .sig-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sig-step { border: 1px solid var(--line-2); padding: 22px; }
+  .sig-step h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ivory); margin: 0 0 10px; }
+  .sig-step ol { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .sig-note { color: var(--muted-2); font-size: 13px; line-height: 1.6; margin: 0; }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Black Ross Investimentos, página inicial">
+      <svg class="brand__mark" viewBox="0 0 34 40" fill="none" aria-hidden="true"><path d="M3 2h15a8 8 0 0 1 0 16H3zM3 18h18a9 9 0 0 1 0 18H3z" stroke="#EDE8DF" stroke-width="2.4"/><path d="M3 2l14 18L3 38" stroke="#B8946A" stroke-width="2.4"/></svg>
+      <span class="brand__text"><span class="brand__name">BLACK ROSS</span><span class="brand__sub">INVESTIMENTOS</span></span>
+    </a>
+  </div>
+</header>
+
+<main class="sig-page">
+  <div class="wrap">
+    <p class="eyebrow">Uso interno</p>
+    <h1 class="h2" style="margin-top:16px">Assinatura de e-mail</h1>
+    <p class="lead">Preencha seus dados, confira a prévia e clique em <strong>Copiar assinatura</strong>. Depois é só colar nas configurações do seu e-mail.</p>
+
+    <div class="sig-grid">
+      <form class="sig-form" id="sig-form" autocomplete="off">
+        <div class="field"><label for="s-nome">Nome</label><input id="s-nome" name="nome" value="Sandro Giuntini"></div>
+        <div class="field"><label for="s-cargo">Cargo</label><input id="s-cargo" name="cargo" value="CEO"></div>
+        <div class="field"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email" value="diretoria@blackross.com.br"></div>
+        <div class="field"><label for="s-cel">Celular / WhatsApp (opcional)</label><input id="s-cel" name="cel" type="tel" value="(51) 98555-7247" placeholder="(51) 99999-9999"></div>
+        <div class="field"><label for="s-tel">Telefone fixo</label><input id="s-tel" name="tel" type="tel" value="(51) 3303-3876"></div>
+        <p class="sig-note">Os dados do escritório (endereço, site e aviso da XP) são os mesmos para toda a equipe.</p>
+      </form>
+
+      <div class="sig-preview">
+        <div class="sig-mail" aria-label="Prévia de como o e-mail aparece">
+          <div class="sig-mail__bar">Prévia · Nova mensagem</div>
+          <div class="sig-mail__body">
+            <p style="margin:0 0 18px">Olá,</p>
+            <p style="margin:0 0 28px">Segue em anexo a proposta que conversamos. Fico à disposição.</p>
+            <div id="sig-out"></div>
+          </div>
+        </div>
+        <div class="sig-actions">
+          <button type="button" class="btn btn--gold" id="sig-copy">Copiar assinatura</button>
+          <button type="button" class="btn btn--ghost" id="sig-copy-html">Copiar código HTML</button>
+        </div>
+        <p class="sig-copied" id="sig-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h2 class="h3" style="margin:64px 0 16px">Como instalar</h2>
+    <div class="sig-steps">
+      <div class="sig-step"><h3>Gmail</h3><ol><li>Engrenagem › <em>Ver todas as configurações</em>.</li><li>Aba <em>Geral</em> › <em>Assinatura</em> › <em>Criar nova</em>.</li><li>Cole (Ctrl+V) no campo e clique em <em>Salvar alterações</em> no fim da página.</li></ol></div>
+      <div class="sig-step"><h3>Outlook (web / novo Outlook)</h3><ol><li>Engrenagem › <em>Contas</em> › <em>Assinaturas</em>.</li><li>Clique em <em>Nova assinatura</em>, dê um nome e cole (Ctrl+V).</li><li>Escolha-a como padrão para novas mensagens e respostas e salve.</li></ol></div>
+      <div class="sig-step"><h3>Apple Mail / iPhone</h3><ol><li>No Mac: <em>Mail › Ajustes › Assinaturas</em>, crie uma nova e cole.</li><li>Desmarque <em>"Sempre corresponder à minha fonte padrão"</em>.</li><li>No iPhone, as assinaturas aceitam só texto simples.</li></ol></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Endereço público das imagens (precisa estar online para aparecer no e-mail).
+  // Ao migrar para a KingHost, trocar por https://blackross.com.br/assets/img/assinatura-logo.png
+  var BASE = 'https://joaodias16.github.io/blackross-site/';
+  var SITE = 'https://blackross.com.br';
+  var form = document.getElementById('sig-form');
+  var out = document.getElementById('sig-out');
+  var msg = document.getElementById('sig-msg');
+
+  var esc = function (s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var digits = function (s) { return String(s || '').replace(/\D/g, ''); };
+
+  function build() {
+    var d = {
+      nome: form.nome.value.trim() || 'Seu nome',
+      cargo: form.cargo.value.trim() || 'Assessor de Investimentos',
+      email: form.email.value.trim() || 'atendimento@blackross.com.br',
+      cel: form.cel.value.trim(),
+      tel: form.tel.value.trim()
+    };
+    var link = 'color:#55524C;text-decoration:none';
+    var gold = 'color:#7A5C36;text-decoration:none';
+    var contatos = [];
+    if (d.tel) contatos.push('<a href="tel:+55' + digits(d.tel) + '" style="' + link + '">' + esc(d.tel) + '</a>');
+    if (d.cel) contatos.push('<a href="https://wa.me/55' + digits(d.cel) + '" style="' + link + '">WhatsApp ' + esc(d.cel) + '</a>');
+
+    return '' +
+'<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1A1917;max-width:560px">' +
+ '<tr>' +
+  '<td valign="top" style="padding:0 18px 0 0;width:76px">' +
+   '<a href="' + SITE + '" style="text-decoration:none"><img src="' + BASE + 'assets/img/assinatura-logo.png" width="76" height="76" alt="Black Ross Investimentos" style="display:block;border:0;outline:none;width:76px;height:76px"></a>' +
+  '</td>' +
+  '<td valign="top" style="border-left:1px solid #B8946A;padding:0 0 0 18px">' +
+   '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:20px;line-height:24px;color:#0B0B0C">' + esc(d.nome) + '</div>' +
+   '<div style="font-size:11px;line-height:16px;letter-spacing:1.6px;text-transform:uppercase;color:#7A5C36;padding-top:3px">' + esc(d.cargo) + '</div>' +
+   '<div style="font-size:12px;line-height:16px;letter-spacing:3px;color:#0B0B0C;padding-top:12px;font-weight:bold">BLACK ROSS <span style="font-weight:normal;letter-spacing:2px;color:#55524C;font-size:10px">INVESTIMENTOS</span></div>' +
+   '<div style="font-size:12px;line-height:19px;color:#55524C;padding-top:8px">' +
+    (contatos.length ? contatos.join(' &nbsp;·&nbsp; ') + '<br>' : '') +
+    '<a href="mailto:' + esc(d.email) + '" style="' + gold + '">' + esc(d.email) + '</a> &nbsp;·&nbsp; ' +
+    '<a href="' + SITE + '" style="' + gold + '">blackross.com.br</a> &nbsp;·&nbsp; ' +
+    '<a href="https://www.instagram.com/blackross_investimentos/" style="' + gold + '">Instagram</a><br>' +
+    'Av. Tarso Dutra, 565 · Salas 1901/1902 · Porto Alegre/RS' +
+   '</div>' +
+  '</td>' +
+ '</tr>' +
+ '<tr>' +
+  '<td colspan="2" style="padding-top:16px">' +
+   '<div style="border-top:1px solid #E2DCD0;padding-top:10px;font-size:10px;line-height:14px;color:#8A857C;max-width:560px">' +
+    'Escritório de assessoria de investimento credenciado à XP Investimentos CCTVM S.A. Investimentos envolvem riscos e rentabilidade passada não é garantia de rentabilidade futura. ' +
+    'Esta mensagem pode conter informações confidenciais; se você a recebeu por engano, avise o remetente e apague-a.' +
+   '</div>' +
+  '</td>' +
+ '</tr>' +
+'</table>';
+  }
+
+  function render() { out.innerHTML = build(); msg.textContent = ''; }
+  form.addEventListener('input', render);
+  render();
+
+  function flash(text) { msg.textContent = text; }
+
+  // Copia a assinatura formatada (como se tivesse selecionado e copiado a prévia)
+  document.getElementById('sig-copy').addEventListener('click', function () {
+    var html = build();
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([out.innerText], { type: 'text/plain' })
+      })]).then(function () { flash('Assinatura copiada! Agora cole (Ctrl+V) nas configurações do seu e-mail.'); }, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(out);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      sel.removeAllRanges();
+      flash(ok ? 'Assinatura copiada! Agora cole (Ctrl+V) nas configurações do seu e-mail.'
+               : 'Não foi possível copiar automaticamente. Selecione a assinatura na prévia e copie com Ctrl+C.');
+    }
+  });
+
+  // Código HTML puro (para Outlook desktop, Thunderbird ou quem preferir colar o código)
+  document.getElementById('sig-copy-html').addEventListener('click', function () {
+    var html = build();
+    var done = function () { flash('Código HTML copiado.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(html).then(done, function () { window.prompt('Copie o código:', html); });
+    } else { window.prompt('Copie o código:', html); }
+  });
+})();
+</script>
+</body>
+</html>
