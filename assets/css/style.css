@@ -121,12 +121,13 @@ body.menu-open { overflow: hidden; }
 .header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
 .brand:hover { color: var(--text); }
-.brand__mark { width: 28px; height: 34px; }
+.brand__mark { width: 28px; height: 34px; flex: 0 0 auto; }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
-.brand__name { font-size: 16px; letter-spacing: .28em; font-weight: 500; }
+.brand__name { font-size: 16px; letter-spacing: .26em; font-weight: 300; }
+.brand__name b { font-weight: 600; }
 .brand__sub { font-size: 8px; letter-spacing: .5em; color: #A8A298; margin-top: 6px; }
 @media (min-width: 900px) {
-  .brand__mark { width: 34px; height: 40px; }
+  .brand__mark { width: 34px; height: 42px; }
   .brand__name { font-size: 19px; }
   .brand__sub { font-size: 9px; }
 }
