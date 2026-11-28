@@ -95,6 +95,13 @@
     });
   });
 
+  // Campo de mensagem cresce conforme o texto (sem barra de rolagem nem alça)
+  document.querySelectorAll('.field textarea').forEach(function (ta) {
+    var grow = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+    ta.addEventListener('input', grow);
+    ta.form && ta.form.addEventListener('reset', function () { setTimeout(function () { ta.style.height = ''; }, 0); });
+  });
+
   // Ano no rodapé
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
