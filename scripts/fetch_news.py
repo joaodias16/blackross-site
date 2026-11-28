@@ -23,6 +23,9 @@ FEEDS = [
 ]
 MAX_ITEMS = 12
 UA = "Mozilla/5.0 (compatible; BlackRossNewsBot/1.0)"
+# Fontes ignoradas (redes sociais e vídeos não são notícia) e tamanho máximo do título
+BLOCKED_SOURCES = {"instagram", "facebook", "youtube", "tiktok", "x", "twitter", "linkedin"}
+MAX_TITLE = 160
 
 
 def clean(text):
@@ -54,6 +57,8 @@ def read_feed(name, url):
         if src is not None and src.text:          # Google Notícias informa o veículo original
             source = clean(src.text)
             title = re.sub(r"\s+-\s+" + re.escape(source) + r"$", "", title)
+        if source.lower() in BLOCKED_SOURCES or len(title) > MAX_TITLE:
+            continue
         if title and link.startswith("http") and date:
             items.append({"title": title, "link": link, "source": source, "date": date})
     return items
