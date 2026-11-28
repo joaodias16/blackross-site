@@ -382,3 +382,11 @@ body.menu-open { overflow: hidden; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .mobile-menu { transition: none; }
 }
+
+/* ---------- Mercado agora (widgets TradingView) ---------- */
+.market { display: grid; gap: 24px; }
+.market__ticker { border: 1px solid var(--line-2); background: var(--ink); padding: 4px 0; min-height: 72px; }
+.market__news { border: 1px solid var(--line-2); background: var(--ink); padding: 8px; min-height: 560px; }
+.market__note { margin: 0; font-size: 12px; line-height: 1.6; color: #8A857C; }
+.market__note a { color: var(--muted-2); text-decoration: underline; }
+.market .tradingview-widget-copyright { display: none; }
