@@ -81,7 +81,7 @@
   }
 
   // ---------- WhatsApp com mensagem pronta ----------
-  var WA_NUMBER = '5551985557247';
+  var WA_NUMBER = document.body.getAttribute('data-wa-number') || '5551985557247'; // definido no HTML de cada página
   var greeting = function () {
     var h = new Date().getHours();
     return h < 12 ? 'bom dia' : (h < 18 ? 'boa tarde' : 'boa noite');
