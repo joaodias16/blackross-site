@@ -334,7 +334,12 @@ body.menu-open { overflow: hidden; }
   padding: 12px 0; font-size: 16px; font-family: inherit; letter-spacing: 0; text-transform: none; border-radius: 0;
 }
 .field select { background: var(--ink-2); }
-.field textarea { resize: vertical; min-height: 96px; }
+.field textarea {
+  resize: none; overflow: hidden; min-height: 120px; line-height: 1.6;
+  border: 1px solid #3A3833; background: var(--ink); padding: 14px 16px; margin-top: 4px;
+}
+.field textarea:focus { border-color: var(--gold); }
+.field textarea::placeholder { color: #6E6A62; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold); }
 .form__row { display: grid; gap: 20px; }
 @media (min-width: 640px) { .form__row { grid-template-columns: 1fr 1fr; } }
