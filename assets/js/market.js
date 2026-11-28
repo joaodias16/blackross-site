@@ -9,6 +9,7 @@
   var chips = document.querySelectorAll('[data-symbol]');
   var current = 'BMFBOVESPA:IBOV';
 
+  // Gráfico de linha/área no estilo do Google (widget "Symbol Overview" do TradingView)
   function renderChart(symbol) {
     current = symbol;
     chartBox.innerHTML = '';
@@ -20,27 +21,56 @@
     widget.style.height = '100%';
     container.appendChild(widget);
     var script = document.createElement('script');
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';
     script.async = true;
     script.textContent = JSON.stringify({
+      symbols: [[symbol + '|1D']],
+      chartOnly: false,
+      width: '100%',
+      height: '100%',
       autosize: true,
-      symbol: symbol,
-      interval: 'D',
-      timezone: 'America/Sao_Paulo',
-      theme: 'dark',
-      style: '1',
       locale: 'br',
+      colorTheme: 'dark',
+      isTransparent: false,
       backgroundColor: 'rgba(11, 11, 12, 1)',
-      gridColor: 'rgba(42, 40, 36, 0.6)',
-      allow_symbol_change: true,      // campo de busca de ativos no topo do gráfico
-      hide_side_toolbar: true,
-      calendar: false,
-      support_host: 'https://www.tradingview.com'
+      gridLineColor: 'rgba(42, 40, 36, 0.4)',
+      widgetFontColor: 'rgba(217, 212, 202, 1)',
+      chartType: 'area',
+      lineWidth: 2,
+      lineType: 0,
+      lineColor: 'rgba(201, 168, 120, 1)',
+      topColor: 'rgba(184, 148, 106, 0.32)',
+      bottomColor: 'rgba(184, 148, 106, 0)',
+      showVolume: false,
+      showMA: false,
+      hideDateRanges: false,
+      hideMarketStatus: false,
+      hideSymbolLogo: false,
+      scalePosition: 'right',
+      scaleMode: 'Normal',
+      fontSize: '11',
+      noTimeScale: false,
+      valuesTracking: '1',
+      changeMode: 'price-and-percent',
+      dateRanges: ['1d|1', '5d|5', '1m|30', '6m|120', '12m|1D', '60m|1W', 'all|1M']
     });
     container.appendChild(script);
     chartBox.appendChild(container);
     chips.forEach(function (c) {
       c.setAttribute('aria-pressed', String(c.getAttribute('data-symbol') === symbol));
+    });
+  }
+
+  // Busca livre: aceita "PETR4", "AAPL", "USDBRL" ou "BOLSA:TICKER"
+  var searchForm = document.querySelector('[data-market-search]');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = (searchForm.q.value || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!q) return;
+      if (q.indexOf(':') === -1 && /^[A-Z]{4}\d{1,2}$/.test(q)) q = 'BMFBOVESPA:' + q; // padrão B3 (PETR4, BOVA11)
+      renderChart(q);
+      searchForm.q.blur();
     });
   }
 
@@ -51,6 +81,7 @@
       panel.hidden = !open;
       toggle.querySelector('[data-label]').textContent = open ? 'Fechar consulta' : 'Consultar ativos';
       if (open && !chartBox.childElementCount) renderChart(current);
+      if (open && window.innerWidth >= 900 && searchForm) searchForm.q.focus();
     });
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
