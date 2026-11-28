@@ -27,7 +27,7 @@
   --pad: 20px;
   --section: 80px;
   --header-h: 68px;
-  --fx-h: 38px;
+  --fx-h: 46px;
 }
 
 @media (min-width: 900px) {
@@ -512,7 +512,6 @@ body { overflow-wrap: break-word; }
 .fx-bar__label { display: none; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-light); white-space: nowrap; align-items: center; gap: 8px; padding-right: 16px; border-right: 1px solid var(--line-2); }
 .fx-bar__label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(184,148,106,.18); }
 .fx-bar__tape { flex: 1 1 auto; min-width: 0; height: 100%; overflow: hidden; }
-.fx-bar__tape .tradingview-widget-container { width: 100%; height: 100%; display: flex; align-items: center; }
-.fx-bar__tape .tradingview-widget-container__widget { width: 100%; }
+.fx-bar__tape .tradingview-widget-container { width: 100%; height: 100%; }
 @media (max-width: 639px) { .header .fx-bar .wrap { padding: 0; } }
 @media (min-width: 640px) { .fx-bar__label { display: inline-flex; } }
