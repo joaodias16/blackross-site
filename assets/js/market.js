@@ -112,7 +112,9 @@
     list.appendChild(p);
   }
 
-  fetch('data/news.json', { cache: 'no-store' })
+  // WordPress: rota própria do tema (BR_CONFIG.newsUrl). Prévia estática: arquivo gerado pelo GitHub Actions.
+  var newsUrl = (window.BR_CONFIG && window.BR_CONFIG.newsUrl) || 'data/news.json';
+  fetch(newsUrl, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       var items = (data && data.items) || [];

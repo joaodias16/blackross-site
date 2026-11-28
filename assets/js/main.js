@@ -246,11 +246,21 @@
       };
       if (d.email) payload._replyto = d.email;
 
-      fetch('https://formsubmit.co/ajax/' + email, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      })
+      // WordPress (KingHost): envia para o próprio servidor (data-endpoint). Prévia estática: FormSubmit.
+      var endpoint = form.getAttribute('data-endpoint');
+      var req = endpoint
+        ? fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ nome: d.nome, telefone: d.telefone, email: d.email, interesse: d.interesse,
+              patrimonio: d.patrimonio, mensagem: d.mensagem, lgpd: true, _honey: form._honey ? form._honey.value : '' })
+          })
+        : fetch('https://formsubmit.co/ajax/' + email, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+      req
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); return j; }); })
         .then(function () { showSuccess(d, resumo); })
         .catch(function () {
