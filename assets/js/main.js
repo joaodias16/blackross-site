@@ -222,7 +222,7 @@
         email: f.email.value.trim(),
         telefone: f.tel.value.trim(),
         interesse: form.interesse ? form.interesse.value : '',
-        patrimonio: form.patrimonio ? form.patrimonio.value : '',
+        perfil: form.perfil ? form.perfil.value : '',
         mensagem: form.mensagem ? form.mensagem.value.trim() : ''
       };
       var resumo = 'Sou ' + d.nome + ' e acabei de enviar meus dados pelo site. Tenho interesse em ' + d.interesse.toLowerCase() + '.';
@@ -239,7 +239,7 @@
         Telefone: d.telefone || '(não informado)',
         'E-mail': d.email || '(não informado)',
         Interesse: d.interesse,
-        'Patrimônio': d.patrimonio,
+        'Você é': d.perfil,
         Mensagem: d.mensagem || '(sem mensagem)',
         'Autorizou contato (LGPD)': 'Sim',
         'Enviado em': new Date().toLocaleString('pt-BR')
@@ -253,7 +253,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({ nome: d.nome, telefone: d.telefone, email: d.email, interesse: d.interesse,
-              patrimonio: d.patrimonio, mensagem: d.mensagem, lgpd: true, _honey: form._honey ? form._honey.value : '' })
+              perfil: d.perfil, mensagem: d.mensagem, lgpd: true, _honey: form._honey ? form._honey.value : '' })
           })
         : fetch('https://formsubmit.co/ajax/' + email, {
             method: 'POST',
