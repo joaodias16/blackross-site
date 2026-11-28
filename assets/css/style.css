@@ -345,7 +345,13 @@ body.menu-open { overflow: hidden; }
 @media (min-width: 640px) { .form__row { grid-template-columns: 1fr 1fr; } }
 .form__consent { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--muted-2); line-height: 1.5; }
 .form__consent input { margin-top: 3px; accent-color: var(--gold); width: 18px; height: 18px; }
-.form__status { font-size: 14px; color: var(--gold-light); min-height: 1em; margin: 0; }
+.form__status { font-size: 15px; color: var(--gold-light); min-height: 1em; margin: 0; }
+.form__status p { margin: 0 0 14px; }
+.form__status--error { color: #E8B4A0; }
+.form__wa { width: 100%; }
+button[disabled] { opacity: .6; cursor: progress; }
+.card__wa { margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--gold-light); display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+.card__wa:hover { color: #E4CDA6; }
 .contact-list { display: grid; gap: 14px; margin-top: 36px; font-size: 15px; color: #D9D4CA; }
 .contact-list a { color: #D9D4CA; }
 .contact-list a:hover { color: var(--gold-light); }
