@@ -17,8 +17,7 @@ from html import unescape
 
 FEEDS = [
     # (nome exibido, url) — se um feed falhar, os outros continuam
-    ("InfoMoney", "https://www.infomoney.com.br/mercados/feed/"),
-    ("Money Times", "https://www.moneytimes.com.br/feed/"),
+    ("InfoMoney", "https://www.infomoney.com.br/economia/feed/"),
     ("Google Notícias", "https://news.google.com/rss/search?q=d%C3%B3lar+OR+c%C3%A2mbio+OR+cr%C3%A9dito+OR+financiamento+imobili%C3%A1rio+OR+juros&hl=pt-BR&gl=BR&ceid=BR:pt-419"),
 ]
 MAX_ITEMS = 12
@@ -26,6 +25,8 @@ UA = "Mozilla/5.0 (compatible; BlackRossNewsBot/1.0)"
 # Fontes ignoradas (redes sociais e vídeos não são notícia) e tamanho máximo do título
 BLOCKED_SOURCES = {"instagram", "facebook", "youtube", "tiktok", "x", "twitter", "linkedin"}
 MAX_TITLE = 160
+# Manchetes de recomendação de investimento não combinam com um correspondente bancário
+BLOCKED_WORDS = ("recomenda", "carteira", "dividendo", "ações para", "ação para", "comprar ou vender", "vale a pena investir", "onde investir", "small caps", "criptomoeda", "bitcoin")
 
 
 def clean(text):
@@ -57,7 +58,7 @@ def read_feed(name, url):
         if src is not None and src.text:          # Google Notícias informa o veículo original
             source = clean(src.text)
             title = re.sub(r"\s+-\s+" + re.escape(source) + r"$", "", title)
-        if source.lower() in BLOCKED_SOURCES or len(title) > MAX_TITLE:
+        if source.lower() in BLOCKED_SOURCES or len(title) > MAX_TITLE or any(w in title.lower() for w in BLOCKED_WORDS):
             continue
         if title and link.startswith("http") and date:
             items.append({"title": title, "link": link, "source": source, "date": date})
