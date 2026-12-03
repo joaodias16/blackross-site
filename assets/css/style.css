@@ -20,7 +20,7 @@
   --paper-text: #1A1917;
   --paper-muted: #55524C;
 
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --serif: "EB Garamond", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --wrap: 1240px;
@@ -393,13 +393,13 @@ body { overflow-wrap: break-word; }
 .footer__col { display: flex; flex-direction: column; gap: 10px; }
 .footer__col h2 { font-size: 14px; font-weight: 500; color: var(--text); margin: 0 0 4px; font-family: var(--sans); }
 .footer__col a { color: var(--muted-2); }
-.footer__col a:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .footer__col a:hover { color: var(--text); } }
 .footer__social { display: flex; gap: 12px; margin-top: 8px; }
 .footer__social a { width: 44px; height: 44px; border: 1px solid var(--line-2); display: inline-flex; align-items: center; justify-content: center; color: var(--text); }
 .footer__social a:hover { border-color: var(--gold); color: var(--gold-light); }
 .footer__social svg { width: 18px; height: 18px; }
 .footer__legal { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 28px; line-height: 1.7; font-size: 12px; color: #8A857C; }
-.footer__copy { margin-top: 16px; font-size: 12px; color: #6E6A62; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.footer__copy { margin-top: 16px; font-size: 12px; color: #9A958C; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 @media (min-width: 900px) {
   .footer { padding: 80px 0 48px; }
   .footer__grid { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
@@ -722,3 +722,13 @@ body { overflow-wrap: break-word; }
 .alert-modal__canais a:hover { color: var(--gold-light); }
 .alert-modal__ok { width: 100%; justify-content: center; }
 @media (min-width: 640px) { .alert-modal__box { padding: 44px 40px 36px; } }
+
+/* ---------- Ajustes de revisão (dez/2026) */
+.footer .brand, .footer .brand:hover { color: var(--text); }              /* logo do rodapé com a cor do logo, não de link */
+.section--paper .btn--ghost { border-color: #B9B2A5; color: var(--paper-text); }
+.section--paper .btn--ghost:hover { border-color: var(--gold-dark); color: var(--paper-text); }
+.menu-open .fx-bar { display: none; }                                     /* menu do celular sem a faixa de cotações */
+.menu-open .mobile-menu { padding-top: calc(var(--header-h) + 32px); }
+.menu-open .whats, body.form-focus .whats { opacity: 0; visibility: hidden; pointer-events: none; }
+.whats { transition: opacity .2s, visibility .2s, background .2s; }
+@media (max-width: 899px) { .whats { width: 50px; height: 50px; right: 14px; bottom: 14px; } .whats svg { width: 24px; height: 24px; } }
