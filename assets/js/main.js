@@ -338,3 +338,13 @@
     box.focus();
   }, 900);
 })();
+
+/* Esconde o botão flutuante do WhatsApp enquanto a pessoa digita no formulário (celular) */
+(function () {
+  document.addEventListener('focusin', function (e) {
+    if (e.target.matches && e.target.matches('.form input, .form textarea, .form select')) document.body.classList.add('form-focus');
+  });
+  document.addEventListener('focusout', function (e) {
+    if (e.target.matches && e.target.matches('.form input, .form textarea, .form select')) document.body.classList.remove('form-focus');
+  });
+})();
