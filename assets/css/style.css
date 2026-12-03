@@ -33,6 +33,10 @@
 @media (min-width: 900px) {
   :root { --pad: 40px; --section: 130px; --header-h: 84px; }
 }
+/* Telas grandes: o conteúdo acompanha a largura do monitor */
+@media (min-width: 1440px) { :root { --wrap: 1420px; --pad: 48px; } }
+@media (min-width: 1680px) { :root { --wrap: 1600px; --pad: 56px; --section: 150px; } }
+@media (min-width: 2200px) { :root { --wrap: 1840px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; } /* garante que elementos ocultos fiquem ocultos mesmo com display definido */
@@ -676,3 +680,16 @@ body { overflow-wrap: break-word; }
 @media (min-width: 1100px) { .names__list { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; } .names__item { padding: 22px 12px; } }
 @media (max-width: 379px) { .names__brand { font-size: 20px; } .names__item { padding: 16px 6px; } }
 @media (min-width: 640px) and (max-width: 1099px) { .names__list--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Tipografia acompanha telas grandes */
+@media (min-width: 1680px) {
+  .display { font-size: 96px; }
+  .h2 { font-size: 66px; }
+  .lead { font-size: 19px; max-width: 640px; }
+  .hero .wrap { gap: 96px; }
+  .pillar__text { max-width: 520px; }
+}
+@media (min-width: 2200px) {
+  .display { font-size: 108px; }
+  .h2 { font-size: 72px; }
+}
