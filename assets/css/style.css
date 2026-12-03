@@ -732,3 +732,32 @@ body { overflow-wrap: break-word; }
 .menu-open .whats, body.form-focus .whats { opacity: 0; visibility: hidden; pointer-events: none; }
 .whats { transition: opacity .2s, visibility .2s, background .2s; }
 @media (max-width: 899px) { .whats { width: 50px; height: 50px; right: 14px; bottom: 14px; } .whats svg { width: 24px; height: 24px; } }
+
+/* ---------- Ajustes para celular (dez/2026) */
+/* 1. Aviso de golpe: cabe na tela visível do celular e o "Entendi" fica sempre à vista */
+.alert-modal { padding: 12px; }
+.alert-modal__box { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+.alert-modal__ok { position: sticky; bottom: 0; width: 100%; box-shadow: 0 -14px 18px 4px #0B0B0C; }
+@media (max-width: 600px), (max-height: 760px) {
+  .alert-modal__box { padding: 26px 20px 20px; }
+  .alert-modal__title { font-size: 28px; margin-bottom: 10px; }
+  .alert-modal__tag { margin-bottom: 10px; }
+  .alert-modal__box p { font-size: 14px; line-height: 1.55; margin-bottom: 8px; }
+  .alert-modal__sub { margin-top: 12px !important; }
+  .alert-modal__canais { margin-bottom: 16px; gap: 0; }
+  .alert-modal__canais a { padding: 9px 0; font-size: 14px; }
+}
+/* 2. Autorização do formulário: caixa maior e linha inteira tocável */
+.form__consent { padding: 6px 0; cursor: pointer; }
+.form__consent input { flex: none; width: 22px; height: 22px; margin-top: 0; }
+/* 3. Áreas de toque maiores no celular */
+@media (max-width: 899px) {
+  .footer__col { gap: 0; }
+  .footer__col h2 { margin-bottom: 6px; }
+  .footer__col a { display: flex; align-items: center; min-height: 40px; }
+  .topbar__links a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 4px; }
+  .breadcrumb a { display: inline-block; padding: 10px 6px 10px 0; margin: -10px 0; }
+}
+/* 4. Etiquetas da faixa de parceiros legíveis no celular */
+@media (max-width: 899px) { .names__area { font-size: 11px; letter-spacing: .14em; } }
+@media (max-width: 379px) { .names__area { font-size: 10.5px; letter-spacing: .1em; } }
