@@ -246,20 +246,30 @@
       };
       if (d.email) payload._replyto = d.email;
 
-      // WordPress (KingHost): envia para o próprio servidor (data-endpoint). Prévia estática: FormSubmit.
+      // WordPress (KingHost): envia para o próprio servidor (data-endpoint).
+      // Prévia estática: Web3Forms (data-w3-key) ou, sem chave, FormSubmit.
+      // Tempo limite de 15 s: se o serviço não responder, mostra o erro com a opção de WhatsApp.
       var endpoint = form.getAttribute('data-endpoint');
-      var req = endpoint
-        ? fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ nome: d.nome, telefone: d.telefone, email: d.email, interesse: d.interesse,
-              perfil: d.perfil, mensagem: d.mensagem, lgpd: true, _honey: form._honey ? form._honey.value : '' })
-          })
-        : fetch('https://formsubmit.co/ajax/' + email, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-          });
+      var w3key = form.getAttribute('data-w3-key');
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+      var opts = function (body) {
+        var o = { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) };
+        if (ctl) o.signal = ctl.signal;
+        return o;
+      };
+      var req;
+      if (endpoint) {
+        req = fetch(endpoint, opts({ nome: d.nome, telefone: d.telefone, email: d.email, interesse: d.interesse,
+          perfil: d.perfil, mensagem: d.mensagem, lgpd: true, _honey: form._honey ? form._honey.value : '' }));
+      } else if (w3key) {
+        var w3 = { access_key: w3key, subject: payload._subject, from_name: 'Site Black Ross Partners', botcheck: form._honey ? form._honey.value : '' };
+        Object.keys(payload).forEach(function (k) { if (k.charAt(0) !== '_') w3[k] = payload[k]; });
+        if (d.email) w3.replyto = d.email;
+        req = fetch('https://api.web3forms.com/submit', opts(w3));
+      } else {
+        req = fetch('https://formsubmit.co/ajax/' + email, opts(payload));
+      }
       req
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); return j; }); })
         .then(function () { showSuccess(d, resumo); })
@@ -276,7 +286,7 @@
           a.textContent = 'Enviar pelo WhatsApp';
           status.appendChild(p); status.appendChild(a);
         })
-        .then(function () { button.disabled = false; button.textContent = label; });
+        .then(function () { if (timer) clearTimeout(timer); button.disabled = false; button.textContent = label; });
     });
   });
 
