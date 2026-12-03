@@ -693,3 +693,7 @@ body { overflow-wrap: break-word; }
   .display { font-size: 108px; }
   .h2 { font-size: 72px; }
 }
+
+/* Grade de parceiros sem "buraco" claro quando a última linha não fecha */
+.partners { gap: 0; background: transparent; border: 0; border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
+.partner { border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
