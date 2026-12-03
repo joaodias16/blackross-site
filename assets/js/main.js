@@ -301,3 +301,40 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+// Aviso contra golpes: aparece uma vez por visita (sessão do navegador)
+(function () {
+  var modal = document.querySelector('[data-alert-modal]');
+  if (!modal) return;
+  var KEY = 'br-aviso-golpe';
+  var visto = false;
+  try { visto = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (visto) return;
+  var box = modal.querySelector('.alert-modal__box');
+  var anterior = null;
+  function fechar() {
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    document.removeEventListener('keydown', onKey);
+    if (anterior && anterior.focus) anterior.focus();
+  }
+  function onKey(ev) {
+    if (ev.key === 'Escape') { fechar(); return; }
+    if (ev.key === 'Tab') {
+      var f = box.querySelectorAll('a[href], button');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  }
+  modal.querySelectorAll('[data-alert-close]').forEach(function (el) { el.addEventListener('click', fechar); });
+  setTimeout(function () {
+    anterior = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    box.focus();
+  }, 900);
+})();
