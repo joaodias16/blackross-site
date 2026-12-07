@@ -761,18 +761,3 @@ body { overflow-wrap: break-word; }
 /* 4. Etiquetas da faixa de parceiros legíveis no celular */
 @media (max-width: 899px) { .names__area { font-size: 11px; letter-spacing: .14em; } }
 @media (max-width: 379px) { .names__area { font-size: 10.5px; letter-spacing: .1em; } }
-
-/* ---------- Grade de soluções (home) ---------- */
-.sol-sq-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 8px; }
-@media (min-width: 560px) { .sol-sq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .sol-sq-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
-.sol-sq { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px; min-height: 160px;
-  border: 1px solid var(--line-2); background: var(--ink); color: var(--text); transition: border-color .25s, transform .25s, background .25s; }
-a.sol-sq:hover { border-color: var(--gold); transform: translateY(-2px); background: #121015; }
-.sol-sq__ic .card__icon { width: 30px; height: 30px; color: var(--gold); }
-.sol-sq__title { font-family: var(--serif); font-size: 25px; line-height: 1.1; color: var(--ivory); }
-.sol-sq__go { position: absolute; top: 24px; right: 24px; color: var(--gold); font-size: 18px; transition: transform .25s; }
-a.sol-sq:hover .sol-sq__go { transform: translateX(4px); }
-.sol-sq--split .sol-sq__btns { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
-.sol-sq__btn { font-size: 13px; letter-spacing: .02em; padding: 9px 16px; border: 1px solid var(--line-2); color: var(--text); transition: border-color .2s, color .2s, background .2s; }
-.sol-sq__btn:hover { border-color: var(--gold); color: var(--ink); background: var(--gold); }
