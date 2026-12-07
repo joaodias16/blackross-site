@@ -3,11 +3,10 @@
   'use strict';
 
   // ---------- Painel expansível com gráfico e busca (TradingView) ----------
-  var toggle = document.querySelector('[data-market-toggle]');
   var panel = document.getElementById('market-panel');
   var chartBox = document.getElementById('market-chart');
   var chips = document.querySelectorAll('[data-symbol]');
-  var current = 'FX_IDC:USDBRL'; // abre no dólar (foco em câmbio)
+  var current = 'BMFBOVESPA:IBOV'; // abre direto no Ibovespa
 
   // Gráfico de linha/área no estilo do Google (widget "Symbol Overview" do TradingView)
   function renderChart(symbol) {
@@ -74,21 +73,15 @@
     });
   }
 
-  if (toggle && panel && chartBox) {
-    toggle.addEventListener('click', function () {
-      var open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-      toggle.querySelector('[data-label]').textContent = open ? 'Fechar consulta' : 'Consultar ativos';
-      if (open && !chartBox.childElementCount) renderChart(current);
-      if (open && window.innerWidth >= 900 && searchForm) searchForm.q.focus();
+  // Botões de ativo (chips) sempre ativos
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      renderChart(chip.getAttribute('data-symbol'));
     });
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        renderChart(chip.getAttribute('data-symbol'));
-      });
-    });
-  }
+  });
+
+  // Painel aberto direto: já carrega o gráfico (Ibovespa) ao abrir a página
+  if (chartBox) renderChart(current);
 
   // ---------- Notícias em português (data/news.json, gerado pelo GitHub Actions) ----------
   var list = document.getElementById('news-list');
